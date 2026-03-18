@@ -1,0 +1,96 @@
+.displayWrapper {
+  margin: 4px 14px 10px;
+  background: var(--clr-display-bg);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: var(--r-display);
+  padding: 14px 16px 14px;
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Subtle inner top highlight */
+.displayWrapper::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  pointer-events: none;
+}
+
+/* ── Expression row ── */
+.expression {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  width: 100%;
+  text-align: right;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  min-height: 20px;
+  letter-spacing: 0.05em;
+  transition: opacity var(--t-normal);
+}
+
+.expression::-webkit-scrollbar { display: none; }
+
+.placeholder {
+  opacity: 0.20;
+}
+
+/* ── Result row ── */
+.result {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 100%;
+  text-align: right;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.025em;
+  transition: font-size 0.18s ease, color var(--t-fast), text-shadow var(--t-fast);
+}
+
+/* ── Live preview label ── */
+.previewLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: hsla(325,100%,65%,0.45);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  margin-top: 2px;
+  transition: opacity var(--t-normal);
+  animation: preview-fade 0.20s ease;
+}
+
+@keyframes preview-fade {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Error state ── */
+.error {
+  color: var(--text-error) !important;
+  text-shadow: var(--glow-error);
+  animation: shake 0.40s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  15%     { transform: translateX(-6px); }
+  30%     { transform: translateX(6px); }
+  45%     { transform: translateX(-4px); }
+  60%     { transform: translateX(4px); }
+  75%     { transform: translateX(-2px); }
+  90%     { transform: translateX(2px); }
+}

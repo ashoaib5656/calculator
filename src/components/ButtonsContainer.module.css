@@ -1,0 +1,152 @@
+.buttonsContainer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  padding: 2px 14px 0;
+}
+
+/* ─── Base button ─────────────────────────────── */
+.btn {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: var(--r-btn);
+  height: 64px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform      var(--t-fast),
+    box-shadow     var(--t-fast),
+    background     var(--t-fast),
+    border-color   var(--t-fast),
+    filter         var(--t-fast);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  outline: none;
+}
+
+/* Top-edge shine on all buttons */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  pointer-events: none;
+}
+
+.btn:hover  { filter: brightness(1.22); }
+.btn:active { transform: scale(0.91);   }
+
+/* Label span for z-index over ripple */
+.btnLabel {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ─── Ripple ──────────────────────────────────── */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple-expand 0.50s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+@keyframes ripple-expand {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* ─── Keyboard press flash ────────────────────── */
+.keyPressed {
+  filter: brightness(1.55) !important;
+  transform: scale(0.92) !important;
+}
+
+/* ─── Number buttons ──────────────────────────── */
+.btn_number {
+  background: var(--btn-number-bg);
+  border-color: var(--btn-number-bdr);
+  color: var(--text-primary);
+}
+
+.btn_number:hover {
+  background: rgba(40, 30, 62, 0.92);
+  border-color: rgba(255,255,255,0.10);
+}
+
+/* ─── Action buttons (AC ± %) ─────────────────── */
+.btn_action {
+  background: var(--btn-action-bg);
+  border-color: var(--btn-action-bdr);
+  color: var(--text-action);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn_action:hover {
+  background: rgba(65, 55, 88, 0.90);
+  border-color: rgba(255,255,255,0.16);
+}
+
+/* ─── Operator buttons (÷ × − +) ─────────────── */
+.btn_operator {
+  background: var(--btn-op-bg);
+  border-color: var(--btn-op-bdr);
+  color: var(--text-op);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.btn_operator:hover {
+  background: hsla(325,100%,55%,0.22);
+  box-shadow: var(--glow-op);
+  border-color: hsla(325,100%,65%,0.60);
+}
+
+/* ─── Decimal button ──────────────────────────── */
+.btn_decimal {
+  background: var(--btn-number-bg);
+  border-color: var(--btn-number-bdr);
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.btn_decimal:hover {
+  filter: brightness(1.25);
+}
+
+/* ─── Equals button ───────────────────────────── */
+.btn_equals {
+  background: linear-gradient(145deg, var(--btn-eq-start), var(--btn-eq-end));
+  border-color: hsla(325,100%,65%,0.45);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: var(--btn-shadow-eq);
+  letter-spacing: -0.01em;
+}
+
+.btn_equals:hover {
+  box-shadow: var(--glow-eq);
+  filter: brightness(1.10);
+}
+
+.btn_equals:active {
+  transform: scale(0.90);
+}
+
+/* ─── Wide zero ───────────────────────────────── */
+.btn_wide {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 22px;
+}

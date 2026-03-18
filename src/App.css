@@ -1,0 +1,79 @@
+/* ============================================================
+   GLOBAL RESET & DESIGN TOKENS — v2 "Deep Premium"
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Core surfaces ── */
+  --clr-bg:            #07060d;
+  --clr-glass-bg:      rgba(14, 10, 24, 0.78);
+  --clr-glass-border:  rgba(255, 255, 255, 0.075);
+  --clr-display-bg:    rgba(0, 0, 0, 0.42);
+  --clr-panel-bg:      rgba(12, 8, 20, 0.95);
+
+  /* ── Accent: hot pink / magenta ── */
+  --accent-h:        325;
+  --accent:          hsl(var(--accent-h) 100% 55%);
+  --accent-dim:      hsl(var(--accent-h) 80%  40%);
+  --accent-glow:     hsl(var(--accent-h) 100% 65%);
+  --accent-subtle:   hsla(var(--accent-h), 100%, 55%, 0.14);
+  --accent-border:   hsla(var(--accent-h), 100%, 55%, 0.40);
+
+  /* ── Purple accent ── */
+  --purple:          hsl(270 80% 60%);
+  --purple-subtle:   hsla(270, 80%, 60%, 0.10);
+
+  /* ── Buttons ── */
+  --btn-number-bg:   rgba(30, 22, 48, 0.84);
+  --btn-number-bdr:  rgba(255, 255, 255, 0.055);
+  --btn-action-bg:   rgba(50, 42, 68, 0.80);
+  --btn-action-bdr:  rgba(255, 255, 255, 0.10);
+  --btn-op-bg:       var(--accent-subtle);
+  --btn-op-bdr:      var(--accent-border);
+  --btn-eq-start:    hsl(var(--accent-h) 100% 45%);
+  --btn-eq-end:      hsl(calc(var(--accent-h) + 20) 100% 65%);
+  --btn-shadow-eq:   0 6px 24px hsla(var(--accent-h), 100%, 50%, 0.38);
+
+  /* ── Text ── */
+  --text-primary:    #ffffff;
+  --text-muted:      rgba(255, 255, 255, 0.40);
+  --text-op:         var(--accent-glow);
+  --text-action:     #cbb8ef;
+  --text-error:      #ff4d70;
+
+  /* ── Glows ── */
+  --glow-op:     0 0 20px hsla(var(--accent-h), 100%, 55%, 0.50);
+  --glow-eq:     0 0 28px hsla(var(--accent-h), 100%, 55%, 0.65),
+                 0 0 60px hsla(var(--accent-h), 100%, 55%, 0.22);
+  --glow-error:  0 0 16px rgba(255, 77, 112, 0.60);
+
+  /* ── Radii & transitions ── */
+  --r-card:    26px;
+  --r-btn:     15px;
+  --r-display: 18px;
+  --t-fast:    0.11s ease;
+  --t-normal:  0.22s ease;
+  --t-spring:  0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Typography ── */
+  --font-ui:   "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--clr-bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
